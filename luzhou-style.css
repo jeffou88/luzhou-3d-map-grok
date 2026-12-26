@@ -1,0 +1,204 @@
+/* ===== 蘆洲區 3D 觀光地圖介面樣式（零經營元素，手機與桌機皆不遮擋不重疊）===== */
+html, body {
+  overscroll-behavior: none;
+  touch-action: none;
+  overflow: hidden;
+  background: #1a2433;
+}
+#pov { background: #1a2433; }
+#povcanvas { touch-action: none; }
+
+/* 隱藏豆漿大亨舊版頂部列，改用清爽蘆洲觀光地圖頂部列 */
+.pov-top { display: none !important; }
+
+#lz-topbar {
+  position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px;
+  z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; pointer-events: none;
+}
+.lz-brand-row, .lz-ctrl-row { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
+.lz-title {
+  background: rgba(20, 26, 36, 0.84); color: #fffaf0; backdrop-filter: blur(8px);
+  padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 800; letter-spacing: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+}
+.lz-pill-group {
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(20, 26, 36, 0.78); backdrop-filter: blur(8px);
+  padding: 4px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  overflow-x: auto; max-width: calc(100vw - 24px); scrollbar-width: none;
+}
+.lz-pill-group::-webkit-scrollbar { display: none; }
+.lz-pill-group button {
+  border: 0; background: transparent; color: #e6ecf5; font: 700 12px/1 "Noto Serif TC", system-ui, sans-serif;
+  padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .18s, color .18s;
+}
+.lz-pill-group button.on { background: #f2b84b; color: #1f1710; }
+.lz-pill-group button.soy-pill { border: 1px solid rgba(198, 156, 94, 0.55); color: #f6dfad; }
+.lz-pill-group button.soy-pill.on { background: #231a15; color: #e8c47a; border-color: #c69c5e; }
+.lz-icon-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(20, 26, 36, 0.82); color: #fff;
+  backdrop-filter: blur(8px); border-radius: 999px; padding: 7px 11px; font: 700 12px/1 "Noto Serif TC", system-ui, sans-serif;
+  cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* 空拍地標浮動標籤：正大店套用品牌 VI 深胡桃棕＋鎏金框 */
+#drone-tags button {
+  background: rgba(20, 28, 40, 0.84) !important; color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  font-size: 12px !important; padding: 4px 10px !important; border-radius: 999px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
+}
+#drone-tags button.is-soy {
+  background: rgba(35, 26, 21, 0.94) !important; color: #e8c47a !important;
+  border: 1.5px solid #c69c5e !important; font-weight: 800 !important;
+}
+#drone-tags button.is-dim { opacity: 0.45 !important; }
+
+/* 觀光資訊卡 */
+#lz-card {
+  position: fixed; right: 14px; bottom: 82px; width: min(360px, calc(100vw - 24px));
+  z-index: 50; background: rgba(255, 252, 245, 0.96); color: #241c15;
+  border-radius: 18px; padding: 15px 16px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid rgba(180, 145, 95, 0.35); backdrop-filter: blur(10px);
+}
+#lz-card.is-soy { border-color: #c69c5e; background: linear-gradient(180deg, #fffbf2 0%, #f7efe0 100%); }
+.lz-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.lz-card-head h3 { margin: 5px 0 6px; font-size: 18px; font-weight: 900; color: #1f1610; }
+#lz-card-close {
+  border: 0; background: rgba(0, 0, 0, 0.08); color: #333; width: 28px; height: 28px;
+  border-radius: 50%; cursor: pointer; font-weight: 700; flex-shrink: 0;
+}
+.lz-badge {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  background: #ece3d1; color: #5d4226;
+}
+.lz-badge.soy { background: #231a15; color: #e5be73; border: 1px solid #c69c5e; }
+.lz-desc { margin: 4px 0 10px; font-size: 13px; line-height: 1.55; color: #4a3a2a; }
+.lz-meta { display: grid; gap: 4px; font-size: 12px; color: #5a4838; margin-bottom: 12px; background: rgba(0, 0, 0, 0.035); padding: 8px 10px; border-radius: 10px; }
+.lz-meta div { display: flex; gap: 6px; }
+.lz-meta b { flex-shrink: 0; color: #332518; }
+.lz-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.lz-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 7px 11px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #fff; color: #2b2118; font: 700 12px/1.2 "Noto Serif TC", system-ui, sans-serif;
+  text-decoration: none; cursor: pointer;
+}
+.lz-btn-primary { background: #243b55; color: #fff; border-color: #243b55; }
+.lz-btn-order { background: #a93226; color: #fffaf0; border-color: #8f261c; }
+
+/* 第一人稱靠近地標自動語音導覽列 */
+#lz-fpv-guide {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 92px;
+  z-index: 45; width: min(520px, calc(100vw - 24px));
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: rgba(20, 26, 36, 0.88); color: #fffaf0; backdrop-filter: blur(8px);
+  padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.lz-fg-txt { display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.4; }
+.lz-fg-txt b { font-size: 13px; color: #f6cc68; }
+.lz-fg-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.lz-fg-btns button {
+  border: 0; background: #f2b84b; color: #1f1710; border-radius: 9px; padding: 6px 10px;
+  font: 700 12px/1 "Noto Serif TC", system-ui, sans-serif; cursor: pointer;
+}
+
+/* 景點選擇彈窗 */
+.lz-picker { max-width: 480px !important; width: calc(100vw - 32px) !important; text-align: left !important; }
+.lz-pick-scroll { max-height: 55vh; overflow-y: auto; margin: 10px 0; }
+.lz-pick-sec { font-size: 12px; font-weight: 800; color: #8a5a2b; margin: 10px 0 6px; }
+.lz-pick-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.lz-pick-item {
+  border: 1px solid #dccbb2; background: #fffbf2; color: #2b2016; border-radius: 999px;
+  padding: 6px 11px; font: 700 12px/1 "Noto Serif TC", system-ui, sans-serif; cursor: pointer;
+}
+.lz-pick-item.soy { background: #231a15; color: #e8c47a; border-color: #c69c5e; }
+
+/* WebGL context lost 恢復按鈕 */
+#lz-reload {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 95;
+  padding: 14px 22px; border-radius: 14px; border: 0; background: #a93226; color: #fff;
+  font: 800 15px/1 "Noto Serif TC", system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); cursor: pointer;
+}
+
+/* 調整空拍 HUD 位置，避免與頂部觀光列重疊 */
+#drone-hud { top: auto !important; bottom: 222px !important; left: 14px !important; transform: none !important; }
+#drone-bar { bottom: 16px !important; }
+#drone-keys, #walk-keys { bottom: 62px !important; }
+
+@media (max-width: 640px) {
+  #lz-topbar { top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; gap: 6px; }
+  .lz-title { font-size: 12px; padding: 5px 9px; }
+  .lz-pill-group button { font-size: 11px; padding: 5px 8px; }
+  .lz-icon-btn { font-size: 11px; padding: 6px 9px; }
+  #lz-card { left: 10px; right: 10px; width: auto; bottom: 74px; padding: 12px 13px; }
+  #drone-hud { display: none !important; }
+  #drone-keys, #walk-keys { display: none !important; }
+}
+
+/* 修正手機版 #drone-bar 高度拉長問題，保持精緻單行浮動列 */
+#drone-bar {
+  top: auto !important;
+  bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  height: auto !important;
+  align-items: center !important;
+  max-width: calc(100vw - 16px) !important;
+  padding: 5px 6px !important;
+  gap: 5px !important;
+}
+#drone-bar .btn {
+  height: auto !important;
+  min-height: 36px !important;
+  padding: 7px 10px !important;
+  font-size: 12px !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 640px) {
+  #drone-bar .btn { padding: 6px 8px !important; font-size: 11px !important; min-height: 34px !important; }
+  #drone-ud { bottom: 68px !important; right: 10px !important; }
+}
+
+/* 允許第一人稱模式也由 droneTags() 淡入近距地標標籤，遠距自動隱藏 */
+body.pov-on #drone-tags { display: block; }
+#drone-tags button.is-mrt {
+  background: rgba(31, 42, 51, 0.92) !important; color: #fbbf24 !important;
+  border: 1.5px solid #f59e0b !important;
+}
+.lz-icon-btn.on { background: #f2b84b; color: #1f1710; border-color: #f2b84b; }
+
+@media (max-width: 640px) {
+  #lz-topbar { flex-direction: column; align-items: stretch; gap: 4px; top: max(6px, env(safe-area-inset-top)); left: 8px; right: 8px; }
+  .lz-brand-row { flex-direction: row; align-items: center; gap: 5px; width: 100%; flex-wrap: nowrap; }
+  .lz-title { font-size: 11px; padding: 5px 8px; flex-shrink: 0; letter-spacing: 0.3px; }
+  .lz-ctrl-row { justify-content: space-between; width: 100%; flex-wrap: nowrap; gap: 4px; }
+  #lz-cats { flex: 1 1 auto; min-width: 0; width: auto; justify-content: flex-start; padding: 2px 3px; gap: 2px; box-sizing: border-box; overflow-x: auto; }
+  #lz-cats button { font-size: 11px; padding: 4px 7px; flex: 0 0 auto; }
+  #lz-time { padding: 2px 3px; gap: 2px; }
+  #lz-time button { font-size: 11px; padding: 4px 6px; }
+  .lz-icon-btn { font-size: 11px; padding: 5px 7px; }
+}
+/* 空拍時搖桿往上讓開底部按鈕列；快跑只有走路時才需要 */
+body.droning #walk-stick { bottom: calc(env(safe-area-inset-bottom) + 84px); }
+body.droning #walk-run { display: none; }
+
+/* 右上角：目前路名（仿路牌）＋可收合的小地圖 */
+#lz-map { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 46px); right: 10px; z-index: 39; width: 200px; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); border: 2px solid #fff; background: #1c6b46; }
+#lz-map-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 40px; padding: 6px 10px; border: 0; background: #1c6b46; color: #fff; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; cursor: pointer; text-align: left; }
+#lz-road { font-size: 16px; font-weight: 800; letter-spacing: 1px; line-height: 1.2; }
+#lz-map-st { font-size: 11px; font-weight: 700; opacity: .85; white-space: nowrap; }
+#lz-map-cv { display: block; width: 100%; aspect-ratio: 1; }
+#lz-map.closed #lz-map-cv { display: none; }
+@media (max-width: 1100px) { #lz-map { top: calc(max(10px, env(safe-area-inset-top)) + 88px); } }
+@media (max-width: 640px) {
+  #lz-map { top: calc(max(6px, env(safe-area-inset-top)) + 68px); right: 8px; width: 148px; }
+  #lz-map.closed { width: auto; border-radius: 999px; border-width: 1.5px; }
+  #lz-map-btn { padding: 5px 9px; min-height: 30px; flex-direction: row; align-items: center; gap: 6px; }
+  #lz-road { font-size: 13px; letter-spacing: 0; }
+  #lz-map-st { font-size: 10px; }
+}
+@media (max-height: 520px) { #lz-map { width: 130px; } }
+@media (max-width: 640px) { #lz-fpv-guide { bottom: calc(env(safe-area-inset-bottom) + 154px) !important; } }   /* 手機：說明卡讓開搖桿 */

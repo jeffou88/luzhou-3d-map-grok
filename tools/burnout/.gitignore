@@ -1,0 +1,4 @@
+out/
+profK*/
+__pycache__/
+*.txt

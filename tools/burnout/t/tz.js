@@ -1,0 +1,3 @@
+// 2D 電車高度：四個方向、日夜、進站（跟月台雨棚、人、車比）
+module.exports=async({ev,shot,sl,log})=>{await ev(`[...document.querySelectorAll('button')].find(b=>b.textContent==='先玩再說')?.click();const s=document.createElement('style');s.textContent='#login,#gemtip,#guide,#modal,#mapbtns,#goal,#bulk,#toasts,#nav,#hud{display:none!important}';document.head.append(s);JR.step=-1;S.jr.shop=1;S.jr.st=-1;S.clock=600;setPaused(false);stampTick=()=>{};goShop('soy');[...document.querySelectorAll('button')].filter(b=>b.textContent==='關閉').forEach(b=>b.click())`);await sl(400);
+for(let i=0;i<4;i++){await ev(`S.clock=${i===3?1260:600};followTram(${i});CAM.zoom=Math.max(CAM.zoom,2)`);await sl(1800);await shot(''+i);}};

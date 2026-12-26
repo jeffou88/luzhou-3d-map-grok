@@ -1,0 +1,1 @@
+module.exports=async({ev,shot,walk,log,sl})=>{log(await ev(`return [location.host,typeof dlvOpen,LOOKS.length,FUND.length,REG.length].join()`));await sl(500);await shot('1');await walk();await sl(1500);await ev(`document.getElementById('modal').classList.add('hidden')`);await sl(300);await shot('2');};

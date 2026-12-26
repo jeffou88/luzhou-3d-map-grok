@@ -1,0 +1,3 @@
+// 壓縮版（dist/）對照原始版：各地點日夜截圖、著色器種類數、鍵值相同但函式來源不同的材質
+module.exports=async({ev,shot,at,walk,perf,log,sl})=>{await walk();await ev(`document.querySelectorAll('#guide,#guide-ring,.pov-top').forEach(e=>e.style.opacity=0)`);
+for(const [n,x,y,tx,ty,h] of [['奈良',79,34,95,34,10],['奈良夜',79,34,95,34,20],['銀山夜',await ev('return GZ.cx'),-108,await ev('return GZ.cx'),-125,20],['店前夜',14,19,8,8,20]]){await at(x,y,tx,ty,h);const p=await perf();await shot(n);log(n,p.med,p.calls,await ev(`const s=new Set();let m=0;POV.scene.traverse(o=>{[].concat(o.material||[]).forEach(q=>{m++;s.add(q.type+q.customProgramCacheKey())})});return '著色器 '+POV.renderer.info.programs.length+' 鍵值 '+s.size+' 物件 '+m`));}};

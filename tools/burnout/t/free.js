@@ -1,0 +1,2 @@
+// 找空地：R=x0,y0,x1,y1;… 列出範圍內不是樹的東西、水面、鋪面
+module.exports=async({ev,log})=>{for(const r of process.env.R.split(';'))log(r+' → '+await ev(`const [a,b,c,d]=[${r}];return [...SCENERY.filter(s=>s.kind!=='tree'&&s.x1>a&&s.x0<c&&s.y1>b&&s.y0<d).map(s=>s.kind+'@'+[s.x0,s.y0,s.x1,s.y1].map(v=>v.toFixed(0))),...KWATER.filter(q=>q[2]>a&&q[0]<c&&q[3]>b&&q[1]<d).map(q=>'水'+q),...JGR.slice(1).filter(q=>q[2]>a&&q[0]<c&&q[3]>b&&q[1]<d).map(q=>'路'+q.slice(0,4))].join(' | ')+' 線'+[...Array(20).keys()].filter(i=>nearNLine(a+(c-a)*i/19,(b+d)/2,3)).length`))};

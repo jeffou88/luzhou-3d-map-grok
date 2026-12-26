@@ -1,0 +1,5 @@
+// 開機時間拆解（CPU 慢 4 倍、本機網路）：腳本跑完、開機函式、載入畫面消失；最慢的幾支檔案
+module.exports=async({ev,send,sl,log})=>{await send('Emulation.setCPUThrottlingRate',{rate:4});await send('Page.navigate',{url:'about:blank'});await sl(200);
+await send('Page.addScriptToEvaluateOnNewDocument',{source:`window.__L=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>__L.push([Math.round(e.startTime),Math.round(e.duration)]))).observe({type:'longtask',buffered:true});addEventListener('DOMContentLoaded',()=>window.__dcl=performance.now());const t=setInterval(()=>{const e=document.getElementById('loading');if(window.__dcl&&!window.__done&&e&&e.classList.contains('done')){window.__done=performance.now()}if(window.__dcl&&!e){window.__gone=performance.now();clearInterval(t)}},16)`});
+await send('Page.navigate',{url:'http://127.0.0.1:5181/'});for(let i=0;i<100;i++){await sl(150);if(await ev('return !!window.__gone').catch(()=>0))break;}
+log(await ev(`return JSON.stringify({dcl:Math.round(__dcl),load:Math.round(performance.timing.loadEventEnd-performance.timing.navigationStart),done:Math.round(window.__done||0),gone:Math.round(__gone),long:__L})`));};

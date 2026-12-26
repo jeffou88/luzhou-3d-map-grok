@@ -1,0 +1,7 @@
+module.exports=async({ev,shot,at,walk,log,sl,send})=>{const clip=async(n,b)=>{const r=await send('Page.captureScreenshot',{format:'jpeg',quality:85});require('fs').writeFileSync('out/fu-'+n+'.jpg',Buffer.from(r.result.data,'base64'));};
+await ev(`const s=document.createElement('style');s.textContent='#gemtip,#guide,#modal{display:none!important}';document.head.append(s);[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='先玩再說')?.click();JR.step=-1;S.jr.shop=1;S.jr.st=-1;setPaused(false);S.fund=[];S.level=30;S.coins=3e6;S.clock=600`);await sl(500);
+await ev(`document.querySelector('#nav [data-panel=furniture]').click();document.querySelector('#sheet-body').scrollTop=99999`);await sl(400);await shot('0panel');
+log(await ev(`const b0=balanceSheet(),r=[Math.round(b0.totalA-b0.totalLE)];document.querySelector('[data-act=fund]').click();r.push(S.fund.join(),S.coins);const b=balanceSheet();r.push(Math.round(b.totalA-b.totalLE));return r.join(' ')`));await sl(700);await shot('1pond');
+await ev(`for(const f of FUND.slice(1))fundBuy(f.id);fundSync();`);log(await ev('return S.fund.join()+" daily "+fundDaily()'));
+const v=async(n,x,y,z)=>{await ev(`document.querySelector('#toasts').innerHTML='';const p=iso(${x},${y});CAM.zoom=${z};CAM.scale=CAM.fit*${z};CAM.panX=-p.x*CAM.scale;CAM.panY=-p.y*CAM.scale;applyCam()`);await sl(500);await shot(n);};
+await v('2a',8,14,1.5);await v('3b',18,15,1.3);await v('4c',-4,14,1.4);await ev('S.clock=1260');await v('5n',10,14,.9);await ev('S.clock=600');};

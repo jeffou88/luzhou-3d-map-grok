@@ -1,0 +1,1 @@
+module.exports=async({ev,log})=>{log(await ev(`return [...new Set(SCENERY.filter(b=>b.landmark).map(b=>b.landmark+'@'+Math.round(b.x0)+','+Math.round(b.y0)))].join(' ')+' LIST '+CRW.list.length+' T '+Object.keys(TOURIST)`))}

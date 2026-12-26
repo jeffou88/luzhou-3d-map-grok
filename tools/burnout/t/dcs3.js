@@ -1,0 +1,4 @@
+// 奈良町：靜態零件各是哪一塊、為什麼沒併在一起（材質屬性）
+module.exports=async({ev,at,walk,log})=>{await walk();await at(79,34,95,34);
+log(await ev(`const r=POV.renderer,M=new Map(),q=r.renderBufferDirect;r.renderBufferDirect=function(a,b,g,m,o){if(!o.isInstancedMesh&&/Lambert|Basic|Phong/.test(m.type)){const p=o.parent,k=[m.type.slice(4,8),m.map?'圖'+(m.map.image?m.map.image.width+'x'+m.map.image.height:''):'',m.transparent?'透':'',m.side,m.vertexColors?'vc':'#'+(m.color&&m.color.getHexString()),m.emissive&&m.emissive.getHex()?'亮'+m.emissive.getHexString():'',m.polygonOffset?'po':'','ro'+o.renderOrder,o.castShadow?'cs':''].join(' ');const e=M.get(k)||{n:0,g:new Set(),m:new Set()};e.n++;e.g.add(p.uuid);e.m.add(m.uuid);M.set(k,e)}return q.apply(this,arguments)};await new Promise(s=>requestAnimationFrame(()=>requestAnimationFrame(s)));r.renderBufferDirect=q;
+return [...M].sort((a,b)=>b[1].n-a[1].n).slice(0,26).map(([k,e])=>e.n/2+' 群'+e.g.size+' 材'+e.m.size+'  '+k).join('\\n')`));};

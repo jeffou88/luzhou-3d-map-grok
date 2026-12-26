@@ -1,0 +1,4 @@
+module.exports=async({ev,shot,at,walk,log})=>{await walk();
+log(await ev(`const src=await (await fetch('js/japan.js')).text()+await (await fetch('js/koto.js')).text()+await (await fetch('js/south.js')).text()+await (await fetch('js/town.js')).text()+await (await fetch('js/osaka.js')).text()+await (await fetch('js/meisho.js')).text()+await (await fetch('js/walk.js')).text()+await (await fetch('js/oldtown.js')).text();return JSON.stringify(Object.keys(KRIDES).filter(k=>!src.includes("rideStart('"+k+"')")&&!src.includes('rideStart("'+k+'")')))`));
+for(const [n,...a] of [['sea',-2.4,116.2,2,122],['fuji',207.6,116.4,212,122.4]]){await at(...a);await shot(n);}log(await ev(`return JSON.stringify(S.jr.stp)`));
+await at(207.6,116.4,212,122.4,20);await shot('night');await at(-2.4,116.2,2,122,17.6);await shot('dusk');};

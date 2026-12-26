@@ -1,0 +1,4 @@
+// 比例細看：2D 街道特寫（日、夜）、3D 車道與遊覽車（日、夜）
+module.exports=async({ev,shot,at,walk,sl,log})=>{await ev(`[...document.querySelectorAll('button')].find(b=>b.textContent==='先玩再說')?.click();const s=document.createElement('style');s.textContent='#login,#gemtip,#guide,#modal,#mapbtns,#goal,#bulk,#toasts,#nav,#hud,.pov-top,#guide-ring{display:none!important}';document.head.append(s);JR.step=-1;S.jr.shop=1;S.jr.st=-1;S.clock=600;setPaused(false);stampTick=()=>{};goShop('soy')`);await sl(500);
+await ev(`CAM.zoom*=2.1;CAM.panX=0;CAM.panY=-60;`);await sl(900);await shot('0');await ev('S.clock=1260');await sl(700);await shot('1');
+await walk();for(const [n,x,y,tx,ty,h] of [['2',-6,12.3,8,11.2,10],['3',1,15.2,-8,11,10],['4',-6,12.3,8,11.2,21]]){await at(x,y,tx,ty,h);await ev(`for(let i=0;i<60;i++){const m=(POV.cars||[]).flat().filter(m=>m&&m.visible&&Math.hypot(m.position.x-(${x}+${tx})/2,m.position.z-11)<3);if(m.length)break;await new Promise(r=>setTimeout(r,100))}`);await shot(n);}};

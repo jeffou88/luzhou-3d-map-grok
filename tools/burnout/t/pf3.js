@@ -1,0 +1,3 @@
+module.exports=async({ev,walk,at,sl,log})=>{await walk(process.env.G||'low');await sl(3000);
+for(const [n,...a] of [['nara',80,33,60,33],['nara2',84,40,70,30],['front2',5,15,5,2],['kyoto',150,80,170,80],['kou',253,108,253.5,95]]){await at(...a);await sl(1500);
+log(n+' '+await ev(`const F=[];let p=performance.now();let m=0;const R=POV.r||POV.ren||POV.renderer;await new Promise(r=>{let i=0;const f=()=>{const t=performance.now();F.push(t-p);p=t;m=Math.max(m,R.info.render.calls);++i<90?requestAnimationFrame(f):r();};requestAnimationFrame(f);});F.sort((a,b)=>a-b);return JSON.stringify({med:+F[45].toFixed(1),p95:+F[85].toFixed(1),calls:m,tri:R.info.render.triangles})`));}};

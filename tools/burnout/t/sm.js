@@ -1,0 +1,5 @@
+module.exports=async({ev,shot,log,sl})=>{
+await ev(`const s=document.createElement('style');s.textContent='#login,#gemtip,#guide,#pause{display:none!important}';document.head.append(s);JR.step=-1;S.jr.shop=1;S.jr.st=-1;S.jr.day=dayKey();S.level=16;S.coins=5e5;S.fund=['pond'];setPaused(false);REG.slice(0,6).forEach((r,i)=>S.reg?0:0);document.getElementById('modal').classList.add('hidden');openPanel('furniture');furTab='look';renderPanel()`);await sl(400);await shot('1look');
+await ev(`furTab='fund';renderPanel()`);await sl(200);await shot('2fund');await ev(`closePanel();openPanel('missions');finTab='reg';renderPanel()`);await sl(300);await shot('3reg');
+await ev(`closePanel();for(const id in S.stations){S.stations[id].stock=12}POV.a={x:3.5,y:10,kind:'walk'};dlvOpen('soy');POV.a=null`);await sl(300);await shot('4dlv');
+log(await ev(`const R=[];document.querySelectorAll('#modal *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.right>innerWidth+1||r.left<-1))R.push(e.className)});return innerWidth+'x'+innerHeight+' 超出:'+R.join()+' 盒高'+document.querySelector('.modal-box').getBoundingClientRect().height`));};

@@ -1,0 +1,4 @@
+module.exports=async({ev,shot,log,sl,walk})=>{
+const q=await 0;log(await ev(`return [S.jr.shop,JR.step,S.jr.gd,document.getElementById('modal').className,document.getElementById('modal').innerText.slice(0,30)].join('|')`));
+await walk();await sl(1200);await ev(`S.jr.shop=0;S.jr.gd='tour';JR.step=-1;S.jr.day=dayKey();document.getElementById('modal').classList.add('hidden');const p=TOWN_SPOTS.find(s=>s.sid==='soy');POV.a.x=p.x;POV.a.y=p.y`);await sl(600);await shot('1');
+log(await ev(`const b=document.getElementById('walk-act');const t=b.textContent;b.click();await new Promise(r=>setTimeout(r,1800));const m=document.getElementById('modal');const o=[t,POV.active,m.className,m.innerText.replace(/\\n/g,'/')];const g=[...m.querySelectorAll('button')].find(b=>b.textContent==='學習開店');g&&g.click();await new Promise(r=>setTimeout(r,900));o.push(S.jr.shop,JR.step,document.getElementById('guide-txt').textContent);return o.join(' | ')`));await shot('2');};

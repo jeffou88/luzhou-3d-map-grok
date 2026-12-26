@@ -1,0 +1,1 @@
+module.exports=async({ev,log})=>{log(await ev(`JR.step=-1;S.jr.shop=1;const r=[];JR.combo=223;jrAngry();r.push(JR.combo);JR.combo=8;jrAngry();r.push(JR.combo);JR.combo=40;JR.comboT=performance.now()-30000;jrServed();r.push(JR.combo);JR.combo=0;JR.comboT=-1e9;jrServed();r.push(JR.combo);return r.join()`));};

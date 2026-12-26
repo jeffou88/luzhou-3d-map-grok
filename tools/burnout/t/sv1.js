@@ -1,0 +1,2 @@
+// 舊版（第 136 輪）做存檔 → sv.json；sv2.js 用新版打開比對
+module.exports=async({ev,log})=>{const r=await ev(`JR.step=-1;S.jr.shop=1;S.jr.st=-1;S.jr.day=dayKey();S.level=32;S.coins=2e6;S.gems=77;S.shopLv=3;S.tables=10;applyShopSize();ensureStations();rebuildLayout();['mat','tv'].forEach(d=>S.decor.push(d));S.fund=['pond'];buyShop('noodle');hire('waiter');Object.keys(S.stations).forEach(k=>S.prodLv[k]=5);S.jr.stp=stampList().slice(0,9).map(s=>s.id);saveGame();return localStorage.getItem(SAVE_KEY)`);require('fs').writeFileSync(__dirname+'/out/sv.json',r);log('存檔',r.length);};

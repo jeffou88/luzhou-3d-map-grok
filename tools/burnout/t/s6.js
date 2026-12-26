@@ -1,0 +1,4 @@
+module.exports=async({ev,shot,at,walk,log,sl})=>{await walk();await at(-34,-78.6,-32.6,-100);await shot('gate');
+await ev(`exitPOV();S.clock=600;goHome();await new Promise(r=>setTimeout(r,700));`);await shot('home');
+for(const [i,n] of [[0,'menu'],[1,'furn'],[2,'staff'],[3,'mission']]){await ev(`document.querySelectorAll('nav button')[${i}].click();await new Promise(r=>setTimeout(r,500));`);await shot(n);await ev(`closePanel();await new Promise(r=>setTimeout(r,250));`);}
+for(const l of ['旅行手札','小遊戲','設定']){await ev(`[...document.querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||'').startsWith('${l}')).click();await new Promise(r=>setTimeout(r,600));`);await shot(l==='旅行手札'?'x-note':l==='小遊戲'?'x-mini':'x-set');await ev(`closePanel();document.querySelectorAll('.close,[aria-label=關閉]').forEach(b=>b.offsetParent&&b.click());await new Promise(r=>setTimeout(r,300));`);}};

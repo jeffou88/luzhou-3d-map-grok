@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "只有部署時壓縮程式碼會用到（tools/stamp.mjs）；遊戲本身不需要安裝任何東西",
+  "devDependencies": { "terser": "5.36.0" }
+}

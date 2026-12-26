@@ -1,0 +1,5 @@
+module.exports=async({ev,shot,walk,sl,log})=>{await walk();
+for(const i of process.env.I.split(',')){const c=JSON.parse(await ev(`const o=strollList()[${i}];const R=Math.max(6,Math.min(26,Math.max(o.h*1.05,Math.max(o.w,o.d)*0.85)+2.5)),out=[];const b=o.b;
+for(let k=0;k<10;k++){const a=k/10*Math.PI*2+.1;for(const m of [1,.8,1.2,.6,1.5]){const x=o.cx+Math.cos(a)*(R*m+o.w*.35),y=o.cy+Math.sin(a)*(R*m+o.d*.35);if(walkFree(x,y,x,y)&&!stRoad(x,y)&&!shopAt(x,y)){out.push([+x.toFixed(1),+y.toFixed(1)]);break;}}}
+return JSON.stringify({n:o.name,c:[+o.cx.toFixed(1),+o.cy.toFixed(1)],b:[b.x0,b.y0,b.x1,b.y1].map(v=>+v.toFixed(1)),k:b.kind,h:+o.h.toFixed(1),out})`));log(i+' '+JSON.stringify(c));
+let j=0;for(const [x,y] of c.out){await ev(`const o=strollList()[${i}];if(STROLL.on)strollStop();S.clock=600;const w=POV.a;w.x=${x};w.y=${y};STROLL.n=0;const q=strollAim(o,${x},${y});POV.yaw=q[0];POV.pitch=q[1];POV.lookY=POV.lookP=0;await new Promise(r=>setTimeout(r,330));document.querySelectorAll('.toast,#stamp-pop').forEach(e=>e.style.display='none')`);await shot(String(i).padStart(3,'0')+'_'+(j++)+' '+x+','+y);}}};

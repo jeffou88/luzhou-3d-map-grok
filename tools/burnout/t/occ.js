@@ -1,0 +1,2 @@
+// 地圖佔用圖：#建築 t樹 ~水 .鋪面 空白＝草地（每格 4 公尺）
+module.exports=async({ev,log})=>{log(await ev(`const out=[];for(let y=-130;y<126;y+=4){let s=String(y).padStart(5)+' ';for(let x=-44;x<524;x+=4){const h=(b)=>b.x1>x&&b.x0<x+4&&b.y1>y&&b.y0<y+4;let c=' ';const B=SCENERY.filter(h);if(B.some(b=>b.landmark))c='L';else if(B.some(b=>b.kind!=='tree'))c='#';else if(KWATER.some(r=>r[2]>x&&r[0]<x+4&&r[3]>y&&r[1]<y+4))c='~';else if(B.length)c='t';else if(isPaved(x+2,y+2))c='.';s+=c;}out.push(s);}return out.join('\\n')`))};

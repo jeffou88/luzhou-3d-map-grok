@@ -1,0 +1,3 @@
+module.exports=async({ev,log,walk})=>{await walk();log(await ev(`return JSON.stringify(SCENERY.filter(b=>b.x1>-36&&b.x0<-10&&b.y1>85&&b.y0<106).map(b=>[b.kind,b.x0,b.y0,b.x1,b.y1].map(v=>typeof v=='number'?+v.toFixed(1):v).join(' ')))`));
+log(await ev(`return JSON.stringify(TOWN_SPOTS.filter(s=>s.x>-36&&s.x<-10&&s.y>85&&s.y<106).map(s=>[s.label,s.x,s.y]))`));
+log(await ev(`return JSON.stringify([[-2,0],[0,0]].map(()=>0))+' free:'+[[99,114],[99,116],[99,113.2],[400,17],[396,17],[396,20],[402,3],[398,3],[394,15],[186,-120],[180,74],[178,72],[161,75],[205.5,107.5],[202.2,96.3],[200.5,97],[104,58]].map(p=>p+':'+walkFree(...p,...p)).join(' ')`))};

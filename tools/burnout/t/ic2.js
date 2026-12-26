@@ -1,0 +1,3 @@
+module.exports=async({ev,log,send,sl,shot})=>{await ev(`const s=document.createElement('style');s.textContent='#login,#gemtip,#guide{display:none!important}';document.head.append(s)`);
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+await ev(`document.getElementById('modal').classList.add('hidden');showModal('<h3>測試</h3>');toast('提示測試')`);await sl(600);log(await ev(`return getComputedStyle(document.querySelector('.modal-box')).opacity+' '+(document.querySelector('.toast')&&getComputedStyle(document.querySelector('.toast')).opacity)`));await shot('1');await send('Emulation.setEmulatedMedia',{features:[]});};

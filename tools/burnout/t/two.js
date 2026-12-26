@@ -1,0 +1,5 @@
+module.exports=async({ev,log})=>{log(await ev(`requestAnimationFrame=()=>0;toast=()=>{};confetti=()=>{};showModal=()=>{};Object.keys(SFX).forEach(k=>SFX[k]=()=>{});S.jr.shop=1;JR.step=-1;S.level=32;S.coins=9e6;ensureStations();
+const k=Object.keys(window).length;let r;try{r=openShop('noodle')}catch(e){try{r=buyShop('noodle')}catch(e2){r=String(e2)}}
+S.focus='soy';ownedShops().forEach(id=>withShop(id,()=>{while(S.staff.waiter<staffCap('waiter'))hire('waiter');while(S.staff.cook<staffCap('cook'))hire('cook');while(S.tables<shopDef().tables){const t=S.tables;buyTable();if(S.tables===t)break;}}));
+const D0=Date.now;let v=D0();Date.now=()=>v;for(let t=0;t<1500;t+=.05){v+=50;updateWorld(.05);if(t>600&&t<601)withShop('soy',()=>fire('waiter'));}Date.now=D0;const b=balanceSheet();
+return JSON.stringify({shops:ownedShops().map(id=>withShop(id,()=>[id,S.stats.served,S.stats.angry,S.staff,Object.values(S.stations).every(s=>s.stock>=0&&(s.inv||0)>-1e-6)])),transit:S.fin.transit,bal:[b.totalLE,b.total||b.totalA].map(x=>Math.round(x))})`));};

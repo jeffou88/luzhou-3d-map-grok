@@ -180,14 +180,13 @@ function lzSetStartView() {
   droneAuto(false);
   DRONE.rise = 0;
   DRONE.v = [0, 0, 0];
-  // 初始視角：民權路開闊車道中央、正大永和豆漿正大店正對面，高度 3 公尺，平視微俯看向店面與街景
+  // 初始視角：沿民權路往後拉開距離（高度約 3 公尺），完整收納正大店開放式店面、不被裁切的直式招牌與民權路街道縱深
   const sp = LZ.spotMap.get('zhengda-main');
   const tx = sp ? sp.x : 93.34, tz = sp ? sp.z : 6.8;
-  // 沿民權路往西退開一段，斜看店面與前方街景，避免鏡頭貼在招牌上
-  const x = tx - 9, z = -1.6;
-  DRONE.p = [x, 2.7, z];
-  POV.yaw = Math.atan2(-(tx - x), -(tz - z));
-  POV.pitch = -0.06;
+  const x = tx - 17.5, z = -2.2;
+  DRONE.p = [x, 3.0, z];
+  POV.yaw = Math.atan2(-((tx + 0.8) - x), -((tz - 0.6) - z));
+  POV.pitch = 0.04;
   POV.lookY = 0; POV.lookP = 0;
 }
 

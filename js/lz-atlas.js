@@ -106,7 +106,7 @@ function lzMat() {
   m.customProgramCacheKey = () => 'lzwall'; return m;
 }
 // ---------- 批次：四邊形依 48 公尺一格收集；fine＝近看才需要的小零件 ----------
-const LZB = { C: new Map(), Z: 48, o: [0, 0, 0, 1, 0], ky: 1, col: new Map() };
+const LZB = { C: new Map(), Z: 64, o: [0, 0, 0, 1, 0], ky: 1, col: new Map() };
 const lzUV = i => i < 40 ? [(i % 8) / 8 + 0.0006, Math.floor(i / 8) * 288 / 2048 + 0.001, (i % 8 + 1) / 8 - 0.0006, (Math.floor(i / 8) + 1) * 288 / 2048 - 0.001] : i < 100 ? [((i - 40) % 8) / 8 + 0.0003, (1440 + Math.floor((i - 40) / 8) * 100) / 2048 + 0.0006, ((i - 40) % 8 + 1) / 8 - 0.0003, (1540 + Math.floor((i - 40) / 8) * 100) / 2048 - 0.0006] : [(i - 100) * 72 / 4096 + 0.0002, 1840 / 2048 + 0.0006, (i - 99) * 72 / 4096 - 0.0002, 0.9994];
 const lzC = c => { let q = LZB.col.get(c); if (!q) { const n = parseInt(c.slice(1), 16); LZB.col.set(c, q = [n >> 16, n >> 8 & 255, n & 255]); } return q; };
 function lzAt(x, z, rot = 0, y = 0) { LZB.o = [x, y, z, Math.cos(rot), Math.sin(rot)]; const i = Math.floor(x / LZB.Z), j = Math.floor(z / LZB.Z), k = i + ',' + j; let q = LZB.C.get(k); if (!q) LZB.C.set(k, q = [null, null]); LZB.cur = q; LZB.f = 0; }
@@ -136,6 +136,6 @@ function lzFlush(g) {
   LZB.C.forEach(L => L.forEach((B, f) => {
     if (!B) return; const n = B.n, geo = new THREE.BufferGeometry(), ix = new Uint32Array(n * 6); for (let i = 0; i < n; i++) ix.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6);
     geo.setAttribute('position', new THREE.BufferAttribute(B.p.slice(0, n * 12), 3)); geo.setAttribute('normal', new THREE.BufferAttribute(B.m.slice(0, n * 16), 4, true)); geo.setAttribute('uv', new THREE.BufferAttribute(B.u.slice(0, n * 8), 2)); geo.setAttribute('aX', new THREE.BufferAttribute(B.x.slice(0, n * 16), 4, true)); geo.setIndex(new THREE.BufferAttribute(ix, 1)); geo.computeBoundingSphere();
-    const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; o.matrixAutoUpdate = false; o.userData.lz = 1; LZ.cull.push({ o, s: geo.boundingSphere, far: f ? 62 : 1e9 }); LZ.tri = (LZ.tri || 0) + n * 2; g.add(o);
+    const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; o.matrixAutoUpdate = false; o.userData.lz = 1; LZ.cull.push({ o, s: geo.boundingSphere, far: f ? 62 : 1e9, maxAlt: f ? 48 : 0 }); LZ.tri = (LZ.tri || 0) + n * 2; g.add(o);
   })); LZB.C.clear();
 }

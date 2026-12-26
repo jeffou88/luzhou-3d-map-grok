@@ -30,4 +30,4 @@ function lzMapFrame(T) {
   if (MM.open && T - MM.t > 0.1) { MM.t = T; lzMapDraw(); }
 }
 function lzMapToggle(on) { MM.open = on; MM.t = 0; document.getElementById('lz-map').classList.toggle('closed', !on); const b = document.getElementById('lz-map-btn'); b.setAttribute('aria-expanded', on); document.getElementById('lz-map-st').textContent = on ? '收起地圖 ▴' : '小地圖 ▾'; try { localStorage.setItem('lzMap', on ? '1' : '0'); } catch (e) { /* 無痕模式存不了就算了 */ } }
-{ let on = true; try { on = localStorage.getItem('lzMap') !== '0'; } catch (e) { /* 同上 */ } lzMapToggle(on); document.getElementById('lz-map-btn').onclick = e => { e.currentTarget.blur(); lzMapToggle(!MM.open); }; }
+{ const narrow = window.innerWidth <= 640; let on = !narrow; try { const saved = localStorage.getItem('lzMap'); if (saved !== null) on = saved === '1'; } catch (e) { /* 同上 */ } lzMapToggle(on); document.getElementById('lz-map-btn').onclick = e => { e.currentTarget.blur(); lzMapToggle(!MM.open); }; }

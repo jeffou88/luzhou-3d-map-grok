@@ -43,7 +43,7 @@ function crowdInit() {
 function crowdFrame(T) {
   if (CRW.bad) return;
   try {
-    if (!CRW.g) crowdInit(); CRW.u.value = T % 3600; const c = POV.cam.position; CRW.g.visible = c.y < 60; if (!CRW.g.visible) return;
+    if (!CRW.g) crowdInit(); CRW.u.value = T % 3600; const c = POV.cam.position; CRW.g.visible = c.y < 50; if (!CRW.g.visible) return;
     const fx = -Math.sin(POV.yaw), fz = -Math.cos(POV.yaw);
     if (Math.abs(T - CRW.t) > 0.4) { CRW.t = T; const cap = Math.round((CRW.CAP[GFX.cur.id] || 24) / (TRIM.n ? 1.6 : 1)); CRW.near = CRW.list.map(o => { const a = crowdAt(o, T), dx = a.x - c.x, dz = a.z - c.z, d = Math.hypot(dx, dz); return [d + (dx * fx + dz * fz < -2 ? 40 : 0), o, d]; }).filter(q => q[2] < 62).sort((a, b) => a[0] - b[0]).slice(0, cap).map(q => q[1]); }   // 半秒挑一次離鏡頭最近、在前方的
     const K = L => L.forEach(im => { im.count = 0; }); K(CRW.im); K(CRW.sit); let n = 0;
@@ -77,7 +77,7 @@ function trafficInit() {
 function trafficFrame(T) {
   if (TRF.bad) return;
   try {
-    if (!TRF.g) { trafficPlan(); trafficInit(); } const dt = Math.min(0.1, Math.max(0, T - (TRF.t || T))); TRF.t = T; const c = POV.cam.position, F = Math.min(POV.fogFar || 100, 300), M = TRF.M, foot = c.y < 2.2, fx = c.x, fz = c.z; TRF.g.visible = c.y < 150;
+    if (!TRF.g) { trafficPlan(); trafficInit(); } const dt = Math.min(0.1, Math.max(0, T - (TRF.t || T))); TRF.t = T; const c = POV.cam.position, F = Math.min(POV.fogFar || 100, 300), M = TRF.M, foot = c.y < 2.2, fx = c.x, fz = c.z; TRF.g.visible = c.y < 140; if (!TRF.g.visible) return;
     Object.values(TRF.im).forEach(L => { L[0].n = 0; }); if (LMP.b && !TRF.b) { TRF.b = new THREE.InstancedMesh(LMP.b.geometry, LMP.b.material, 70); TRF.b.frustumCulled = false; TRF.b.renderOrder = 2; TRF.g.add(TRF.b); } let nb = 0; const dk = darkness(), beam = TRF.b && dk > 0.05 && GFX.cur.key !== 'min';
     TRF.acc = Math.min(0.12, (TRF.acc || 0) + dt); if (TRF.acc >= 0.03) { trafficStep(TRF.acc, T, foot ? { x: fx, z: fz } : null); TRF.acc = 0; }   // 每秒算 30 次就夠，中間的畫面照車速往前推
     TRF.L.forEach(r => r.cars.forEach(o => {

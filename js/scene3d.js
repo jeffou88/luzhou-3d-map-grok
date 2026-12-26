@@ -510,12 +510,37 @@ function grassFrame(T) {
 // ---------- 路燈：晚上燈罩亮、地上有一圈光 ----------
 function buildLamps(g) {
   const L = SCENE_LAMPS, M = new THREE.Matrix4();
-  const inst = (geo, m, y, ord) => { const im = new THREE.InstancedMesh(geo, m, L.length); L.forEach(([x, z], i) => { M.makeTranslation(x, y, z); im.setMatrixAt(i, M); }); im.frustumCulled = false; if (ord) im.renderOrder = ord; g.add(im); return im; };
-  inst(new THREE.CylinderGeometry(0.035, 0.05, 2.5, 8), mat('#3a4046'), 1.25); inst(new THREE.CylinderGeometry(0.09, 0.11, 0.12, 8), mat('#3a4046'), 0.06); inst(new THREE.CylinderGeometry(0.02, 0.19, 0.12, 8), mat('#3a4046'), 2.82);
-  POV.lampM = new THREE.MeshBasicMaterial({ color: '#f3efe2' }); inst(new THREE.CylinderGeometry(0.13, 0.09, 0.26, 8), POV.lampM, 2.63);
+  const poleParts = [
+    [new THREE.CylinderGeometry(0.035, 0.05, 2.5, 8), new THREE.Matrix4().makeTranslation(0, 1.25, 0), new THREE.Color('#3a4046')],
+    [new THREE.CylinderGeometry(0.09, 0.11, 0.12, 8), new THREE.Matrix4().makeTranslation(0, 0.06, 0), new THREE.Color('#3a4046')],
+    [new THREE.CylinderGeometry(0.02, 0.19, 0.12, 8), new THREE.Matrix4().makeTranslation(0, 2.82, 0), new THREE.Color('#3a4046')],
+  ];
+  const poleGeo = typeof bakeGeo === 'function' ? bakeGeo(poleParts) : new THREE.CylinderGeometry(0.035, 0.05, 2.5, 8).translate(0, 1.25, 0);
+  const poleMat = typeof bakeGeo === 'function' ? new THREE.MeshLambertMaterial({ vertexColors: true }) : mat('#3a4046');
+  const shadeGeo = new THREE.CylinderGeometry(0.13, 0.09, 0.26, 8);
+  POV.lampM = new THREE.MeshBasicMaterial({ color: '#f3efe2' });
+  const cells = new Map();
+  L.forEach(p => { const k = Math.floor(p[0] / 90) + ',' + Math.floor(p[1] / 90); (cells.get(k) || cells.set(k, []).get(k)).push(p); });
+  cells.forEach(C => {
+    const imP = new THREE.InstancedMesh(poleGeo, poleMat, C.length);
+    const imS = new THREE.InstancedMesh(shadeGeo, POV.lampM, C.length);
+    let sx = 0, sz = 0;
+    C.forEach(([x, z], i) => {
+      M.makeTranslation(x, 0, z); imP.setMatrixAt(i, M);
+      M.makeTranslation(x, 2.63, z); imS.setMatrixAt(i, M);
+      sx += x; sz += z;
+    });
+    const sph = new THREE.Sphere(new THREE.Vector3(sx / C.length, 1.5, sz / C.length), 68);
+    [imP, imS].forEach(im => {
+      im.frustumCulled = false; im.userData.lz = 1; g.add(im);
+      if (typeof LZ !== 'undefined' && LZ.cull) LZ.cull.push({ o: im, s: sph, far: 110, maxAlt: 55, fr: 1 });
+    });
+  });
   const tex = canvasTex(64, 64, c => { const r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.35, 'rgba(255,255,255,.42)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); });
   POV.poolM = new THREE.MeshBasicMaterial({ map: tex, color: '#ffc46a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -200, fog: false });
-  POV.pool = inst(new THREE.PlaneGeometry(5.6, 5.6).rotateX(-Math.PI / 2), POV.poolM, 0.03, 2);
+  const pool = new THREE.InstancedMesh(new THREE.PlaneGeometry(5.6, 5.6).rotateX(-Math.PI / 2), POV.poolM, L.length);
+  L.forEach(([x, z], i) => { M.makeTranslation(x, 0.03, z); pool.setMatrixAt(i, M); });
+  pool.frustumCulled = false; pool.renderOrder = 2; pool.userData.lz = 1; g.add(pool); POV.pool = pool;
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(L.flatMap(([x, z]) => [x, 2.63, z]), 3));
   POV.haloM = new THREE.PointsMaterial({ map: tex, size: 1.7, color: '#ffd08a', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); POV.halo = new THREE.Points(pg, POV.haloM); g.add(POV.halo);
 }
@@ -547,6 +572,6 @@ function sceneFrame(T) {
   const f = POV.scene.fog, dk = NIGHT.value, u = POV.waterU;
   if (u) { u.uT.value = T; u.uL.value = 1 - 0.78 * dk; u.fogNear.value = f.near; u.fogFar.value = f.far; mirrorFrame(); }
   BLADE.k.value = GOLD_ON.value = SHOJI.value = GFX.cur.key === 'min' || TRIM.n > 0 ? 0 : 1;
-  if (POV.lampM) { POV.lampM.color.setRGB(0.95 + 0.05 * dk, 0.93 - 0.05 * dk, 0.88 - 0.28 * dk); POV.poolM.opacity = 0.42 * dk; POV.haloM.opacity = 0.7 * dk; POV.pool.visible = POV.halo.visible = dk > 0.02; }
+  if (POV.lampM) { POV.lampM.color.setRGB(0.95 + 0.05 * dk, 0.93 - 0.05 * dk, 0.88 - 0.28 * dk); POV.poolM.opacity = 0.42 * dk; POV.haloM.opacity = 0.7 * dk; POV.pool.visible = dk > 0.02 && (!POV.cam || POV.cam.position.y < 60); POV.halo.visible = dk > 0.02; }
   grassFrame(T); shadowFrame();
 }

@@ -67,23 +67,53 @@ function forestParts(kind, pal, v, far) {
 function forestSet(list) {
   if (FOREST.g) { POV.scene.remove(FOREST.g); FOREST.g.traverse(o => { if (o.isInstancedMesh && o.dispose) o.dispose(); }); }
   const g = FOREST.g = new THREE.Group(), B = new Map(), dep = {}; FOREST.key = '';
+  const hiPal = (kind, h) => kind === 'maple' ? ['#d66838', '#e0823d', '#c85230'][Math.floor(h * 3)] : kind === 'ginkgo' ? '#e5c445' : kind === 'sakura' ? '#eba8bd' : (kind === 'pine' || kind === 'snowpine') ? '#3f6f46' : ['#5f9446', '#6da04d', '#538641', '#79a855'][Math.floor(h * 4)];
   FOREST.L = list.concat(KB_TREES, IC_TREES, GZ_TREES).map(b => {
     const t = natureTree3(b), v = Math.floor(hash3(t.x, t.z, 6) * F_VAR), a = hash3(t.z, t.x, 4) * 6.283, k = t.kind + '|' + (t.pal === undefined ? '' : t.pal);
     const slot = (far, vv) => { const id = k + '|' + vv + far; let q = B.get(id); if (!q) B.set(id, q = { kind: t.kind, pal: t.pal, v: vv, far, n: 0, cap: 0, im: null }); q.cap++; return q; };
-    return { x: t.x, y: b.tz || 0, z: t.z, s: t.s * (0.94 + hash3(t.x, t.z, 8) * 0.12), c: Math.cos(a), n: Math.sin(a), near: slot('', v), far: slot('f', 0) };
+    return { x: t.x, y: b.tz || 0, z: t.z, s: t.s * (0.94 + hash3(t.x, t.z, 8) * 0.12), c: Math.cos(a), n: Math.sin(a), col: hiPal(t.kind, hash3(t.x, t.z, 9)), near: slot('', v), far: slot('f', 0) };
   });
   B.forEach(q => { q.make = () => { q.im = forestParts(q.kind, q.pal, q.v, q.far).map(p => { const im = new THREE.InstancedMesh(p.geo, p.mat, q.cap); im.frustumCulled = false; im.count = 0; if (p.fall) im.position.y = 0; else { im.castShadow = !q.far; if (p.mat.map && p.mat.alphaTest) im.customDepthMaterial = dep[p.mat.uuid] || (dep[p.mat.uuid] = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: p.mat.map, alphaTest: p.mat.alphaTest, side: THREE.DoubleSide })); else im.receiveShadow = true; } g.add(im); return im; }); }; });
   FOREST.B = [...B.values()];
   // 樹下的影子：整張地圖一次鋪好
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2), V = new THREE.Vector3(), S = new THREE.Vector3();
   const sh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: canvasTex(64, 64, natShadowTex), transparent: true, depthWrite: false }), FOREST.L.length);
-  FOREST.L.forEach((t, i) => sh.setMatrixAt(i, M.compose(V.set(t.x + 0.3, 0.012 + (i % 50) * 0.00004, t.z + 0.35), Q, S.set(t.y ? 0 : t.s * 4.4, t.y ? 0 : t.s * 4.1, 1)))); sh.renderOrder = -1; sh.frustumCulled = false; g.add(sh);
+  FOREST.L.forEach((t, i) => sh.setMatrixAt(i, M.compose(V.set(t.x + 0.3, 0.012 + (i % 50) * 0.00004, t.z + 0.35), Q, S.set(t.y ? 0 : t.s * 4.4, t.y ? 0 : t.s * 4.1, 1)))); sh.renderOrder = -1; sh.frustumCulled = false; g.add(sh); FOREST.sh = sh; FOREST.hi = null;
   POV.scene.add(g);
+}
+function forestHiInit() {
+  if (FOREST.hi || typeof farTreeKit !== 'function' || !FOREST.L.length) return;
+  const [fg, fm] = farTreeKit(), im = new THREE.InstancedMesh(fg, fm, FOREST.L.length);
+  im.frustumCulled = false; im.visible = false; im.userData.noShadow = 1;
+  im.setColorAt(0, new THREE.Color('#ffffff'));
+  im.count = 0;
+  FOREST.g.add(im); FOREST.hi = im; FOREST.hiC = new THREE.Color();
 }
 function forestFrame(T) {
   F_WIND.value = T; const d = FOREST.D || (FOREST.D = new THREE.Vector3()), p = POV.cam.position; POV.cam.updateMatrixWorld(); POV.cam.getWorldDirection(d);
-  const key = Math.round(p.x * 2) + ',' + Math.round(p.z * 2) + ',' + Math.round(Math.atan2(d.x, d.z) * 24) + ',' + Math.round(POV.cam.fov) + (GFX.cur.key || GFX.cur.id); if (key === FOREST.key) return; FOREST.key = key;
+  const hi = p.y > 55 && typeof farTreeKit === 'function' ? 1 : 0;
+  const key = Math.round(p.x * 2) + ',' + Math.round(p.z * 2) + ',' + Math.round(Math.atan2(d.x, d.z) * 24) + ',' + Math.round(POV.cam.fov) + (GFX.cur.key || GFX.cur.id) + '|' + hi; if (key === FOREST.key) return; FOREST.key = key;
   const l = Math.hypot(d.x, d.z) || 1, fx = d.x / l, fz = d.z / l, half = Math.min(1.5, Math.atan(Math.tan(POV.cam.fov * Math.PI / 360) * Math.max(1, POV.cam.aspect)) + 0.24 + Math.abs(d.y) * 0.8), co = Math.cos(half), F = POV.fogFar + 4, near = (GFX.cur.shadow ? F_FAR : 20) - Math.max(0, p.y - 4) * 0.8, keep = Math.max(GFX.cur.shadow ? 15 : 5, p.y * 1.4);
+  if (hi) {
+    if (!FOREST.hi) forestHiInit();
+    if (FOREST.sh) FOREST.sh.visible = false;
+    FOREST.B.forEach(q => { if (q.im) q.im.forEach(im => { im.count = 0; im.visible = false; }); });
+    const im = FOREST.hi; if (!im) return;
+    const e = im.instanceMatrix.array, C = FOREST.hiC; let hn = 0;
+    for (const t of FOREST.L) {
+      const dx = t.x - p.x, dz = t.z - p.z, r = Math.hypot(dx, dz); if (r > F || (r > keep && (dx * fx + dz * fz) < co * r - 2.5)) continue;
+      const o = hn * 16, sh = t.s * 1.55, sy = t.s * 1.75;
+      e[o] = t.c * sh; e[o + 1] = 0; e[o + 2] = -t.n * sh; e[o + 3] = 0;
+      e[o + 4] = 0; e[o + 5] = sy; e[o + 6] = 0; e[o + 7] = 0;
+      e[o + 8] = t.n * sh; e[o + 9] = 0; e[o + 10] = t.c * sh; e[o + 11] = 0;
+      e[o + 12] = t.x; e[o + 13] = t.y - 0.05; e[o + 14] = t.z; e[o + 15] = 1;
+      im.setColorAt(hn, C.set(t.col).multiplyScalar(1.25)); hn++;
+    }
+    im.count = hn; im.visible = hn > 0; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    return;
+  }
+  if (FOREST.hi) FOREST.hi.visible = false;
+  if (FOREST.sh) FOREST.sh.visible = true;
   FOREST.B.forEach(q => { q.n = 0; });
   for (const t of FOREST.L) {
     const dx = t.x - p.x, dz = t.z - p.z, r = Math.hypot(dx, dz); if (r > F || (r > keep && (dx * fx + dz * fz) < co * r - 2.5)) continue;
